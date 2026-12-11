@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "The Vase as an Income Distribution: replication package"
+authors:
+  - family-names: Pinsky
+    given-names: Eugene
+    affiliation: Boston University
+license: MIT
+repository-code: "https://github.com/USERNAME/vase-income-distributions"
+preferred-citation:
+  type: article
+  title: "The Vase as an Income Distribution: Lorenz Curves, Pareto Laws and the Logarithmic Spiral of Greek Amphorae"
+  authors:
+    - family-names: Pinsky
+      given-names: Eugene
+  journal: "Econometrics"
+  year: 2026
+  status: submitted

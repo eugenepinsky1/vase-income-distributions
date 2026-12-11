@@ -1,0 +1,27 @@
+,value
+body height (W),0.867629
+population (1 mm slices),184.078855
+base radius x0 (W),0.175391
+poorest income (cm2),43.501494
+maximal radius (W),0.500000
+height of maximum (W),0.632974
+richest income (cm2),353.532684
+Q1 (cm2),192.923797
+median (cm2),280.949109
+Q3 (cm2),333.888469
+radius at Q1 (W),0.369359
+radius at median (W),0.445727
+radius at Q3 (W),0.485910
+equal-capacity cylinder radius (W),0.424134
+mean income (cm2),254.387572
+volume (W^3),0.490332
+total income (litres),4.682737
+centre of mass of re-stacked vessel (relative height),0.598447
+Gini,0.196894
+Gini as 2*cm-1,0.196895
+Pietra,0.150141
+MAD / mean,0.300283
+half-section area A (W^2),0.360395
+centroid xbar (W),0.216538
+Pappus mean 2*pi*xbar*A/h (cm2),254.388276
+share earning more than the mean,0.590707
