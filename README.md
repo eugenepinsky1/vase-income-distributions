@@ -29,22 +29,44 @@ deterministic: no random numbers, no network access.
 
 | Script | Paper | Output in `results/` |
 |---|---|---|
-| `s01_digitize_profiles.py` | Section 9 (data) | `data/derived/amphora_profiles.csv` — body profiles of the 25 amphorae, units of the body width W |
-| `s02_amphora_statistics.py` | Table 1, Table A5, Sections 3, 9 | `amphora7_table1.csv`, `vase_income_stats.csv` (Gini, Pietra, quartiles, top-20% share of each amphora) |
-| `s03_spiral_fits.py` | Section 9, Figure 22, Table A4 | `spiral_fit_full_profile.csv`, `curve_comparison.csv` (spiral vs ellipse vs cubic; body volumes) |
-| `s04_estimators.py` | Section 7, Figure 12 | `estimator_eval_laws.csv`, `estimator_eval_amphorae.csv`, `estimator_averages_*.csv` |
-| `s05_irs.py` | Section 7 (tax returns), Figure 15, Table 4 | `irs_*.csv` (brackets, errors by year and grid, bracket means, body/cap decomposition, descriptors) |
-| `s06_lifetables.py` | Section 7 (life tables), Figures 16-17, Table 4 | `lifetable_estimator_errors.csv`, `lifetable_descriptors.csv`, `amphora_lifetable_match.csv` |
-| `s07_oews.py` | Section 7 (wages), Figure 18, Table 4 | `oews2025_estimator_errors.csv`, `oews_descriptors.csv` |
-| `s08_reference_descriptors.py` | Table 2, Figure 7, Sections 5-6 | `reference_descriptors.csv`; checks of the closed forms |
+| `s01_digitize_profiles.py` | Section 10 (data) | `data/derived/amphora_profiles.csv` — body profiles of the 25 amphorae, units of the body width W |
+| `s02_amphora_statistics.py` | Table 1, Table A5, Sections 3, 10 | `amphora7_table1.csv`, `vase_income_stats.csv` (Gini, Pietra, quartiles, top-20% share of each amphora) |
+| `s03_spiral_fits.py` | Section 10, Figures 22 and 25, Table A4 | `spiral_fit_full_profile.csv`, `curve_comparison.csv` (spiral vs ellipse vs cubic; body volumes) |
+| `s04_estimators.py` | Section 8, Figures 15 and 17 | `estimator_eval_laws.csv`, `estimator_eval_amphorae.csv`, `estimator_averages_*.csv` |
+| `s05_irs.py` | Section 8.7 (tax returns), Figure 18, Table 5 | `irs_*.csv` (brackets, errors by year and grid, bracket means, body/cap decomposition, descriptors) |
+| `s06_lifetables.py` | Section 8.8 (life tables), Figures 19-20, Table 5 | `lifetable_estimator_errors.csv`, `lifetable_descriptors.csv`, `amphora_lifetable_match.csv` |
+| `s07_oews.py` | Section 8.9 (wages), Figure 21, Table 5 | `oews2025_estimator_errors.csv`, `oews_descriptors.csv` |
+| `s08_reference_descriptors.py` | Table 2, Figure 8, Sections 5-6 | `reference_descriptors.csv`; checks of the closed forms |
 
 `scripts/common.py` holds the interpolation rules (midpoint, Heronian/frustum,
 logarithmic, geometric, harmonic, Pareto) and the data loaders; `scripts/descriptors.py`
 holds the MAD skewness and kurtosis (G, K) and the L-moment ratios (Gini, τ3, τ4).
 
-The figures of the paper are in `figures/` as published, except the five that contain
-museum photographs of vases (Figures 5, 15, 16, 17 and 18), which are left out for
-copyright reasons; their numerical panels are reproduced by `s05`–`s07`.
+The figures of the paper are in `figures/` as published, except those that contain
+museum photographs of vases (Figures 1, 2, 3, 6, 7, 12, 18, 19, 20, 21, 23 and A3), which are
+left out for copyright reasons; the numerical panels of Figures 18-21 are reproduced by
+`s05`–`s07`. The files in `figures/` and their numbers in the paper:
+
+| File | Figure |
+|---|---|
+| `fig_pareto_scaling.png` | 1, top row (a, b) |
+| `fig_vase_statistics.png` | 4 |
+| `fig_example7.png` | 5 |
+| `fig_mad_lmoments.png` | 8 |
+| `fig_zipf.png` | 9 |
+| `fig_exponential_vessel.png` | 10 |
+| `fig_hazard_ladder.png` | 11 |
+| `fig_selfsimilar_pareto.png` | 14 |
+| `fig_estimators.png` | 15 |
+| `fig_estimators7.png` | 17 |
+| `fig1_spiral_pareto.png` | 22 |
+| `fig4_centroids_volumes.png` | 23, left |
+| `fig5_discrete_scale.png` | 24 |
+| `fig7_profile_fits.png` | 25 |
+| `fig6_size_shape.png` | 26 |
+| `fig2_classification.png` | A1 |
+| `fig3_sector_measures.png` | A2 |
+| `figA1_gallery.png` | A4 |
 
 ## Data
 
