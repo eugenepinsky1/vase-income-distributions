@@ -1,4 +1,4 @@
-"""MAD and L-moment descriptors of reference vessels and amphora #7 (Table 2, Figure 7),
+"""MAD and L-moment descriptors of reference vessels and amphora #7 (Table 2, Figure 8),
 and numerical checks of the closed forms in Sections 5 and 6.
 
 Output: results/reference_descriptors.csv

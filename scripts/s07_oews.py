@@ -1,5 +1,5 @@
 """Case study: hourly wages within 771 detailed occupations, BLS OEWS May 2025
-(Section 7, Figure 18).
+(Section 8.9, Figure 21).
 
 The five published percentiles bound the body; the bottom and top tenths are filled by
 a lognormal fitted to the two nearest percentiles at each end (or, for comparison, by a

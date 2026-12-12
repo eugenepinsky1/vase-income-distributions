@@ -1,4 +1,4 @@
-"""Logarithmic-spiral fits to the 25 amphora body profiles (Section 9, Figure 22, Table A4).
+"""Logarithmic-spiral fits to the 25 amphora body profiles (Section 10, Figures 22 and 25, Table A4).
 
 For each profile: least-squares spiral r = c exp(k*theta) about a free pole (alpha, beta)
 with free growth rate k, and with k fixed at H/W; an axis-parallel ellipse arc and a cubic

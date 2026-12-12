@@ -1,10 +1,10 @@
 """Case study: age at death in U.S. period life tables, 1900-2021, women and men
-(Section 7, Figures 16-17, Table 4).
+(Section 8.8, Figures 19-20, Table 5).
 
 Outputs in results/:
   lifetable_estimator_errors.csv - % error of life expectancy from the deciles of age at death
   lifetable_descriptors.csv      - MAD and L-moment descriptors by sex and year (Section 5)
-  amphora_lifetable_match.csv    - closest life-table year for each amphora (Figure 16)
+  amphora_lifetable_match.csv    - closest life-table year for each amphora (Figure 20)
 """
 import numpy as np
 import pandas as pd

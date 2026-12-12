@@ -1,5 +1,5 @@
 """Case study: U.S. individual income tax returns, IRS SOI Table 1.1, tax years 2008-2023
-(Section 7, Figure 15).
+(Section 8.7, Figure 18).
 
 Mean AGI estimated from the bracket edges alone: each body rule within brackets plus a
 Pareto cap above $10 million with index fitted to the last two edges.

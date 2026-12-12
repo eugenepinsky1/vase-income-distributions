@@ -1,4 +1,4 @@
-"""Amphorae read as societies (Sections 3, 9, Table 1 and Table A5 of the paper).
+"""Amphorae read as societies (Sections 3, 10, Table 1 and Table A5 of the paper).
 
 Outputs in results/:
   vase_income_stats.csv     - income statistics of each amphora (slice = person, area = income)

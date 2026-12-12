@@ -17,7 +17,7 @@ for _p in (DERIVED, RESULTS):
 PHI = (1 + 5 ** 0.5) / 2
 
 # ---------------------------------------------------------------------------
-# Two-point interpolation rules (Section 7 of the paper): group mean of a
+# Two-point interpolation rules (Section 8 of the paper): group mean of a
 # bracket whose end incomes are a < b, for a quantile function that is
 # linear (A), linear in sqrt (He), exponential (L), or harmonic (H).
 # ---------------------------------------------------------------------------

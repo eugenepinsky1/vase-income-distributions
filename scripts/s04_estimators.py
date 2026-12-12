@@ -1,11 +1,11 @@
-"""Quick estimators of mean income on income laws and on the 25 amphorae (Section 7).
+"""Quick estimators of mean income on income laws and on the 25 amphorae (Section 8).
 
 Outputs in results/:
   estimator_eval_laws.csv        - % error of the mean from the deciles + 99th percentile,
-                                   body rule + Pareto cap, seven income laws (Figure 12a)
+                                   body rule + Pareto cap, seven income laws (Figure 15a)
   estimator_eval_amphorae.csv    - % error of one-, two- and four-segment rules, 2/3*max and
-                                   the prismoidal rule on the 25 amphorae (Figure 12b)
-  estimator_averages_laws.csv    - simple averages of the rules (Section 7)
+                                   the prismoidal rule on the 25 amphorae (Figure 15b)
+  estimator_averages_laws.csv    - simple averages of the rules (Section 8)
   estimator_averages_amphorae.csv
 """
 import numpy as np
