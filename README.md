@@ -21,14 +21,14 @@ https://github.com/SidShah2953/Curves-in-Archeology
 
 ```bash
 python -m pip install -r requirements.txt
-python run_all.py            # s01-s09 and s12: about 5 minutes; writes results/*.csv
+python run_all.py            # s01-s09, s12, s13: about 5 minutes; writes results/*.csv
 python run_all.py --mc       # adds the Monte Carlo study s10-s11 (about 15 minutes on 2 cores)
 ```
 
 Each script in `scripts/` can also be run on its own (`python scripts/s05_irs.py`), after
 `s01_digitize_profiles.py` has created `data/derived/amphora_profiles.csv`; if your Python does
 not put the script's folder on the import path, set `PYTHONPATH=scripts`. No script uses the
-network. The scripts s01-s09 are deterministic; s10-s12 use random numbers with fixed seeds, so
+network. The scripts s01-s09 are deterministic, as is s13; s10-s12 use random numbers with fixed seeds, so
 every run reproduces the same results.
 
 ## What reproduces what
@@ -39,16 +39,17 @@ Section, table and figure numbers refer to the revised paper.
 |---|---|---|
 | `s01_digitize_profiles.py` | Section 8.1, Appendix E.1 (data) | `data/derived/amphora_profiles.csv` — body profiles of the 25 amphorae, units of the body width W |
 | `s02_amphora_statistics.py` | Table 1, Table A5, Sections 3 and 8.2 | `amphora7_table1.csv`, `vase_income_stats.csv` (Gini, Pietra, quartiles, top-20% share of each amphora) |
-| `s03_spiral_fits.py` | Section 8.1, Figure 13, Table A4, Figure A13 | `spiral_fit_full_profile.csv`, `curve_comparison.csv` (spiral vs ellipse vs cubic; body volumes) |
-| `s04_estimators.py` | Section 7.5, Figure 9 | `estimator_eval_laws.csv`, `estimator_eval_amphorae.csv`, `estimator_averages_*.csv` |
-| `s05_irs.py` | Section 7.6, Figure 10, Table 8 | `irs_*.csv` (brackets, errors by year and grid, bracket means, body/cap decomposition, descriptors) |
-| `s06_lifetables.py` | Section 7.7, Figure 11, Figure A15 | `lifetable_estimator_errors.csv`, `lifetable_descriptors.csv`, `amphora_lifetable_match.csv` |
-| `s07_oews.py` | Section 7.8, Figure 12 | `oews2025_estimator_errors.csv`, `oews_descriptors.csv` |
-| `s08_reference_descriptors.py` | Table 2, Figure 5, Sections 5-6 | `reference_descriptors.csv`; checks of the closed forms |
-| `s09_revision_analyses.py` | Sections 7.4 (exact quantiles), 7.6, 7.7, 7.8; Tables 6, 7, A6; Figure 8b | `revision_exact_quantiles.csv`, `revision_irs_{benchmarks,top_shares,threshold,alpha,noAGI,local_index}.csv`, `revision_lifetable_middle80.csv`, `revision_oews_tails.csv` |
+| `s03_spiral_fits.py` | Section 8.1, Figure 16, Table A4, Figure A13 | `spiral_fit_full_profile.csv`, `curve_comparison.csv` (spiral vs ellipse vs cubic; body volumes) |
+| `s04_estimators.py` | Section 7.5, Figure 12 | `estimator_eval_laws.csv`, `estimator_eval_amphorae.csv`, `estimator_averages_*.csv` |
+| `s05_irs.py` | Section 7.6, Figure 13, Table 8 | `irs_*.csv` (brackets, errors by year and grid, bracket means, body/cap decomposition, descriptors) |
+| `s06_lifetables.py` | Section 7.7, Figure 14, Figure A15 | `lifetable_estimator_errors.csv`, `lifetable_descriptors.csv`, `amphora_lifetable_match.csv` |
+| `s07_oews.py` | Section 7.8, Figure 15 | `oews2025_estimator_errors.csv`, `oews_descriptors.csv` |
+| `s08_reference_descriptors.py` | Table 2, Figure 7, Sections 5-6 | `reference_descriptors.csv`; checks of the closed forms |
+| `s09_revision_analyses.py` | Sections 7.4 (exact quantiles), 7.6, 7.7, 7.8; Tables 6, 7, A6; Figure 11b | `revision_exact_quantiles.csv`, `revision_irs_{benchmarks,top_shares,threshold,alpha,noAGI,local_index}.csv`, `revision_lifetable_middle80.csv`, `revision_oews_tails.csv` |
 | `s10_montecarlo.py` | Section 7.4, Table 5 | `revision_montecarlo.csv` (every replicate), `revision_montecarlo_summary.csv` (bias, RMSE, failures) |
 | `s11_montecarlo_bracketwise.py` | Section 7.4, Table 5 (bracket-wise row) | `revision_montecarlo_bracketwise*.csv` (same samples as s10) |
 | `s12_amphora_uncertainty.py` | Section 8.1, Appendix E.1 | `revision_amphora_measurement_error.csv` (tracing-error propagation), `revision_curve_bic.csv` (penalized curve comparison) |
+| `s13_toy_examples.py` | Examples 1-3 and 7-10, Figures 2, 6 and 10 | `toy_societies.csv` (the three societies of ten: Gini, center of mass, Pietra, MAD descriptors, L-moments), `toy_tables.csv` (the two doubling-bracket tables) |
 
 `scripts/common.py` holds the interpolation rules (midpoint, Heronian/frustum,
 logarithmic, geometric, harmonic, Pareto) and the data loaders; `scripts/descriptors.py`
@@ -61,20 +62,23 @@ estimator of von Hippel et al. (2016), and lognormal, Singh-Maddala, Dagum and G
 minimum quantile distance (Spasova 2024). Appendix I of the paper documents the settings.
 
 The figures of the paper are in `figures/` as published, except those that contain
-museum photographs of vases (Figures 1, 4, 10, 11, 12, A3, A5 bottom row, A6, A7, A9 right,
-A12 and A15), which are left out for copyright reasons; the numerical panels of Figures 10-12
+museum photographs of vases (Figures 1, 5, 13, 14, 15, A3, A5 bottom row, A6, A7, A9 right,
+A12 and A15), which are left out for copyright reasons; the numerical panels of Figures 13-15
 are reproduced by `s05`–`s07`. The files in `figures/` and their numbers in the revised paper:
 
 | File | Figure |
 |---|---|
-| `fig_vase_statistics.png` | 2 |
-| `fig_example7.png` | 3 |
-| `fig_mad_lmoments.png` | 5 |
-| `fig_exponential_vessel.png` | 6 |
-| `fig_hazard_ladder.png` | 7 |
-| `fig_stolarsky.png` | 8 |
-| `fig_estimators7.png` | 9 |
-| `fig7_profile_fits.png` | 13 |
+| `fig_toy01_three.png` | 2 |
+| `fig_vase_statistics.png` | 3 |
+| `fig_example7.png` | 4 |
+| `fig_toy02_halves.png` | 6 |
+| `fig_mad_lmoments.png` | 7 |
+| `fig_exponential_vessel.png` | 8 |
+| `fig_hazard_ladder.png` | 9 |
+| `fig_toy03_brackets.png` | 10 |
+| `fig_stolarsky.png` | 11 |
+| `fig_estimators7.png` | 12 |
+| `fig7_profile_fits.png` | 16 |
 | `fig2_classification.png` | A1 |
 | `fig_zipf.png` | A2 |
 | `fig_selfsimilar_pareto.png` | A4 |
