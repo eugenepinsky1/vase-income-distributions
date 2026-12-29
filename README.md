@@ -39,17 +39,17 @@ Section, table and figure numbers refer to the revised paper.
 |---|---|---|
 | `s01_digitize_profiles.py` | Section 8.1, Appendix E.1 (data) | `data/derived/amphora_profiles.csv` — body profiles of the 25 amphorae, units of the body width W |
 | `s02_amphora_statistics.py` | Table 1, Table A5, Sections 3 and 8.2 | `amphora7_table1.csv`, `vase_income_stats.csv` (Gini, Pietra, quartiles, top-20% share of each amphora) |
-| `s03_spiral_fits.py` | Section 8.1, Figure 16, Table A4, Figure A13 | `spiral_fit_full_profile.csv`, `curve_comparison.csv` (spiral vs ellipse vs cubic; body volumes) |
-| `s04_estimators.py` | Section 7.5, Figure 12 | `estimator_eval_laws.csv`, `estimator_eval_amphorae.csv`, `estimator_averages_*.csv` |
-| `s05_irs.py` | Section 7.6, Figure 13, Table 8 | `irs_*.csv` (brackets, errors by year and grid, bracket means, body/cap decomposition, descriptors) |
-| `s06_lifetables.py` | Section 7.7, Figure 14, Figure A15 | `lifetable_estimator_errors.csv`, `lifetable_descriptors.csv`, `amphora_lifetable_match.csv` |
-| `s07_oews.py` | Section 7.8, Figure 15 | `oews2025_estimator_errors.csv`, `oews_descriptors.csv` |
-| `s08_reference_descriptors.py` | Table 2, Figure 7, Sections 5-6 | `reference_descriptors.csv`; checks of the closed forms |
-| `s09_revision_analyses.py` | Sections 7.4 (exact quantiles), 7.6, 7.7, 7.8; Tables 6, 7, A6; Figure 11b | `revision_exact_quantiles.csv`, `revision_irs_{benchmarks,top_shares,threshold,alpha,noAGI,local_index}.csv`, `revision_lifetable_middle80.csv`, `revision_oews_tails.csv` |
+| `s03_spiral_fits.py` | Section 8.1, Figure 21, Table A4, Figure A13 | `spiral_fit_full_profile.csv`, `curve_comparison.csv` (spiral vs ellipse vs cubic; body volumes) |
+| `s04_estimators.py` | Section 7.5, Figure 17 | `estimator_eval_laws.csv`, `estimator_eval_amphorae.csv`, `estimator_averages_*.csv` |
+| `s05_irs.py` | Section 7.6, Figure 18, Table 8 | `irs_*.csv` (brackets, errors by year and grid, bracket means, body/cap decomposition, descriptors) |
+| `s06_lifetables.py` | Section 7.7, Figure 19, Figure A15 | `lifetable_estimator_errors.csv`, `lifetable_descriptors.csv`, `amphora_lifetable_match.csv` |
+| `s07_oews.py` | Section 7.8, Figure 20 | `oews2025_estimator_errors.csv`, `oews_descriptors.csv` |
+| `s08_reference_descriptors.py` | Table 2, Figure 11, Sections 5-6 | `reference_descriptors.csv`; checks of the closed forms |
+| `s09_revision_analyses.py` | Sections 7.4 (exact quantiles), 7.6, 7.7, 7.8; Tables 6, 7, A6; Figure 16b | `revision_exact_quantiles.csv`, `revision_irs_{benchmarks,top_shares,threshold,alpha,noAGI,local_index}.csv`, `revision_lifetable_middle80.csv`, `revision_oews_tails.csv` |
 | `s10_montecarlo.py` | Section 7.4, Table 5 | `revision_montecarlo.csv` (every replicate), `revision_montecarlo_summary.csv` (bias, RMSE, failures) |
 | `s11_montecarlo_bracketwise.py` | Section 7.4, Table 5 (bracket-wise row) | `revision_montecarlo_bracketwise*.csv` (same samples as s10) |
 | `s12_amphora_uncertainty.py` | Section 8.1, Appendix E.1 | `revision_amphora_measurement_error.csv` (tracing-error propagation), `revision_curve_bic.csv` (penalized curve comparison) |
-| `s13_toy_examples.py` | Examples 1-3 and 7-10, Figures 2, 6 and 10 | `toy_societies.csv` (the three societies of ten: Gini, center of mass, Pietra, MAD descriptors, L-moments), `toy_tables.csv` (the two doubling-bracket tables) |
+| `s13_toy_examples.py` | Examples 1-3 and 7-12, Figures 2-4, 8-10, 14 and 15 | `toy_societies.csv` (the three societies of ten: Gini, center of mass, Pietra, MAD descriptors, L-moments), `toy_jumps.csv` (L-moments and MAD from the jumps of the quantile function), `toy_grouped.csv` (the societies as grouped data), `toy_tables.csv` (the two doubling-bracket tables) |
 
 `scripts/common.py` holds the interpolation rules (midpoint, Heronian/frustum,
 logarithmic, geometric, harmonic, Pareto) and the data loaders; `scripts/descriptors.py`
@@ -62,23 +62,28 @@ estimator of von Hippel et al. (2016), and lognormal, Singh-Maddala, Dagum and G
 minimum quantile distance (Spasova 2024). Appendix I of the paper documents the settings.
 
 The figures of the paper are in `figures/` as published, except those that contain
-museum photographs of vases (Figures 1, 5, 13, 14, 15, A3, A5 bottom row, A6, A7, A9 right,
-A12 and A15), which are left out for copyright reasons; the numerical panels of Figures 13-15
+museum photographs of vases (Figures 1, 7, 18, 19, 20, A3, A5 bottom row, A6, A7, A9 right,
+A12 and A15), which are left out for copyright reasons; the numerical panels of Figures 18-20
 are reproduced by `s05`–`s07`. The files in `figures/` and their numbers in the revised paper:
 
 | File | Figure |
 |---|---|
 | `fig_toy01_three.png` | 2 |
-| `fig_vase_statistics.png` | 3 |
-| `fig_example7.png` | 4 |
-| `fig_toy02_halves.png` | 6 |
-| `fig_mad_lmoments.png` | 7 |
-| `fig_exponential_vessel.png` | 8 |
-| `fig_hazard_ladder.png` | 9 |
-| `fig_toy03_brackets.png` | 10 |
-| `fig_stolarsky.png` | 11 |
-| `fig_estimators7.png` | 12 |
-| `fig7_profile_fits.png` | 16 |
+| `fig_toy02_lorenz.png` | 3 |
+| `fig_toy03_pietra.png` | 4 |
+| `fig_vase_statistics.png` | 5 |
+| `fig_example7.png` | 6 |
+| `fig_toy04_halves.png` | 8 |
+| `fig_toy05_lmoments.png` | 9 |
+| `fig_toy06_maps.png` | 10 |
+| `fig_mad_lmoments.png` | 11 |
+| `fig_exponential_vessel.png` | 12 |
+| `fig_hazard_ladder.png` | 13 |
+| `fig_toy07_grouped.png` | 14 |
+| `fig_toy08_brackets.png` | 15 |
+| `fig_stolarsky.png` | 16 |
+| `fig_estimators7.png` | 17 |
+| `fig7_profile_fits.png` | 21 |
 | `fig2_classification.png` | A1 |
 | `fig_zipf.png` | A2 |
 | `fig_selfsimilar_pareto.png` | A4 |

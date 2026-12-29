@@ -1,11 +1,13 @@
-"""Worked examples of the revised paper (Examples 1-3, 7-10; Figures 2, 6 and 10).
+"""Worked examples of the revised paper (Examples 1-3 and 7-12; Figures 2-4, 8-10, 14 and 15).
 
 Three societies of ten people with mean income 5.5: a cylinder (everyone 5.5), a paraboloid
 (incomes 1, 2, ..., 10) and a kylix (1, 1, 1, 1, 2, 2, 3, 4, 10, 30); and two grouped tables with
 bracket edges 1, 2, 4, 8 whose shares come from Pareto laws with index 2 (table A) and 1 (table B).
 
-Outputs: results/toy_societies.csv  (one row per society: every quantity of Examples 1-3, 7, 8)
-         results/toy_tables.csv     (one row per table and rule: bracket-mean errors, Example 9)
+Outputs: results/toy_societies.csv  (one row per society: every quantity of Examples 1-3, 7-9)
+         results/toy_jumps.csv      (jumps of each society's quantile function and their weights, Example 8)
+         results/toy_grouped.csv    (the societies as grouped data: error of the mean by rule, Example 10)
+         results/toy_tables.csv     (one row per table and rule: bracket-mean errors, Example 11)
 """
 import math
 import numpy as np
@@ -68,10 +70,46 @@ def tables():
     return pd.DataFrame(rows)
 
 
+def jumps():
+    rows = []
+    for name, x in SOCIETIES.items():
+        x = np.sort(np.array(x, float))
+        for k in range(1, len(x)):
+            d = x[k] - x[k - 1]
+            if d > 0:
+                p = k / len(x)
+                rows.append(dict(society=name, rank=p, jump=d, w_D=min(p, 1 - p), w_lambda2=p * (1 - p),
+                                 w_lambda3=p * (1 - p) * (2 * p - 1)))
+    J = pd.DataFrame(rows)
+    for c in ("D", "lambda2", "lambda3"):
+        J["c_" + c] = J.jump * J["w_" + c]
+    return J
+
+
+def grouped():
+    """Persons 1, 3, 5, 7, 9 and 10 published; persons 2, 4, 6, 8 estimated from their published neighbors."""
+    rows = []
+    for name, x in SOCIETIES.items():
+        x = np.sort(np.array(x, float)); pub = x[[0, 2, 4, 6, 8, 9]]
+        for r, f in RULES.items():
+            est = [f(x[2 * j], x[2 * j + 2]) if x[2 * j + 2] != x[2 * j] else x[2 * j] for j in range(4)]
+            mean = (pub.sum() + sum(est)) / 10
+            rows.append(dict(society=name, rule=r, est2=est[0], est4=est[1], est6=est[2], est8=est[3],
+                             mean=mean, error_pct=100 * (mean / x.mean() - 1)))
+        q7, q9 = x[6], x[8]
+        a = math.log(0.35 / 0.15) / math.log(q9 / q7) if q9 > q7 else float("inf")
+        print(f"{name}: Pareto index from persons 7 and 9 = {a:.3f}")
+    return pd.DataFrame(rows)
+
+
 def main():
     S = pd.DataFrame([society(k, v) for k, v in SOCIETIES.items()])
     S.to_csv(RESULTS / "toy_societies.csv", index=False, float_format="%.4f")
     print(S.set_index("society")[["gini", "center_of_mass", "pietra", "D", "S", "K", "lambda2", "tau3"]].round(3).to_string())
+    J = jumps(); J.to_csv(RESULTS / "toy_jumps.csv", index=False, float_format="%.4f")
+    print(J.groupby("society")[["c_D", "c_lambda2", "c_lambda3"]].sum().round(3).to_string())
+    Gr = grouped(); Gr.to_csv(RESULTS / "toy_grouped.csv", index=False, float_format="%.4f")
+    print(Gr.pivot(index="rule", columns="society", values="error_pct").round(2).to_string())
     T = tables()
     T.to_csv(RESULTS / "toy_tables.csv", index=False, float_format="%.4f")
     print(T[T.lo == 1].pivot(index="rule", columns="table", values="error_pct").round(2).to_string())
