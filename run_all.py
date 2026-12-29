@@ -1,6 +1,6 @@
 """Run every replication script in order.
 
-Usage: python run_all.py          (s01-s09, s12-s14; about 5 minutes)
+Usage: python run_all.py          (s01-s09, s12, s13; about 5 minutes)
        python run_all.py --mc     (also the Monte Carlo study s10-s11; about 15 more minutes)
 """
 import runpy
@@ -10,7 +10,7 @@ from pathlib import Path
 
 SCRIPTS = ["s01_digitize_profiles", "s02_amphora_statistics", "s03_spiral_fits", "s04_estimators",
            "s05_irs", "s06_lifetables", "s07_oews", "s08_reference_descriptors",
-           "s09_revision_analyses", "s12_amphora_uncertainty", "s13_toy_examples", "s14_transport"]
+           "s09_revision_analyses", "s12_amphora_uncertainty", "s13_toy_examples"]
 if "--mc" in sys.argv:
     SCRIPTS += ["s10_montecarlo", "s11_montecarlo_bracketwise"]
 
