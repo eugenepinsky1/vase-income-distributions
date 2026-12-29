@@ -2,13 +2,16 @@
 
 Code and data for
 
-> Pinsky, E. *The Vase as an Income Distribution: Lorenz Curves, Pareto Laws and the
-> Logarithmic Spiral of Greek Amphorae.* Submitted to *Econometrics* (MDPI), 2026.
+> Pinsky, E. *The Vase as an Income Distribution: Geometric Rules for Estimating Mean Income
+> from Grouped Data.* Submitted to *Econometrics* (MDPI), 2026 (revised version; the first
+> version was titled *... Lorenz Curves, Pareto Laws and the Logarithmic Spiral of Greek Amphorae*).
 
 The paper reads a population as a vessel: each horizontal slice is a person and its
-cross-sectional area that person's income. It tests quick estimators of mean income
-built from vase-volume rules on income laws, on 25 Greek amphorae, and on three U.S.
-datasets (tax returns, life tables, occupational wages).
+cross-sectional area that person's income. Vase-volume rules become estimators of mean income
+from grouped data; each classical bracket rule (midpoint, frustum, logarithmic, geometric,
+harmonic) is exact at one local Pareto index (Proposition 9). The rules are compared with
+established benchmarks on income laws (exact quantiles and a Monte Carlo study), on three U.S.
+datasets (tax returns, life tables, occupational wages), and on 25 Greek amphorae.
 
 Companion repository with the vase measurements of the earlier paper (Shah, Liang &
 Pinsky, *Metrology* 2025, 5, 76, https://doi.org/10.3390/metrology5040076):
@@ -18,55 +21,70 @@ https://github.com/SidShah2953/Curves-in-Archeology
 
 ```bash
 python -m pip install -r requirements.txt
-python run_all.py            # about 3-5 minutes; writes results/*.csv
+python run_all.py            # s01-s09 and s12: about 5 minutes; writes results/*.csv
+python run_all.py --mc       # adds the Monte Carlo study s10-s11 (about 15 minutes on 2 cores)
 ```
 
 Each script in `scripts/` can also be run on its own (`python scripts/s05_irs.py`), after
-`s01_digitize_profiles.py` has created `data/derived/amphora_profiles.csv`. All scripts are
-deterministic: no random numbers, no network access.
+`s01_digitize_profiles.py` has created `data/derived/amphora_profiles.csv`; if your Python does
+not put the script's folder on the import path, set `PYTHONPATH=scripts`. No script uses the
+network. The scripts s01-s09 are deterministic; s10-s12 use random numbers with fixed seeds, so
+every run reproduces the same results.
 
 ## What reproduces what
 
+Section, table and figure numbers refer to the revised paper.
+
 | Script | Paper | Output in `results/` |
 |---|---|---|
-| `s01_digitize_profiles.py` | Section 10 (data) | `data/derived/amphora_profiles.csv` — body profiles of the 25 amphorae, units of the body width W |
-| `s02_amphora_statistics.py` | Table 1, Table A5, Sections 3, 10 | `amphora7_table1.csv`, `vase_income_stats.csv` (Gini, Pietra, quartiles, top-20% share of each amphora) |
-| `s03_spiral_fits.py` | Section 10, Figures 22 and 25, Table A4 | `spiral_fit_full_profile.csv`, `curve_comparison.csv` (spiral vs ellipse vs cubic; body volumes) |
-| `s04_estimators.py` | Section 8, Figures 15 and 17 | `estimator_eval_laws.csv`, `estimator_eval_amphorae.csv`, `estimator_averages_*.csv` |
-| `s05_irs.py` | Section 8.7 (tax returns), Figure 18, Table 5 | `irs_*.csv` (brackets, errors by year and grid, bracket means, body/cap decomposition, descriptors) |
-| `s06_lifetables.py` | Section 8.8 (life tables), Figures 19-20, Table 5 | `lifetable_estimator_errors.csv`, `lifetable_descriptors.csv`, `amphora_lifetable_match.csv` |
-| `s07_oews.py` | Section 8.9 (wages), Figure 21, Table 5 | `oews2025_estimator_errors.csv`, `oews_descriptors.csv` |
-| `s08_reference_descriptors.py` | Table 2, Figure 8, Sections 5-6 | `reference_descriptors.csv`; checks of the closed forms |
+| `s01_digitize_profiles.py` | Section 8.1, Appendix E.1 (data) | `data/derived/amphora_profiles.csv` — body profiles of the 25 amphorae, units of the body width W |
+| `s02_amphora_statistics.py` | Table 1, Table A5, Sections 3 and 8.2 | `amphora7_table1.csv`, `vase_income_stats.csv` (Gini, Pietra, quartiles, top-20% share of each amphora) |
+| `s03_spiral_fits.py` | Section 8.1, Figure 13, Table A4, Figure A13 | `spiral_fit_full_profile.csv`, `curve_comparison.csv` (spiral vs ellipse vs cubic; body volumes) |
+| `s04_estimators.py` | Section 7.5, Figure 9 | `estimator_eval_laws.csv`, `estimator_eval_amphorae.csv`, `estimator_averages_*.csv` |
+| `s05_irs.py` | Section 7.6, Figure 10, Table 8 | `irs_*.csv` (brackets, errors by year and grid, bracket means, body/cap decomposition, descriptors) |
+| `s06_lifetables.py` | Section 7.7, Figure 11, Figure A15 | `lifetable_estimator_errors.csv`, `lifetable_descriptors.csv`, `amphora_lifetable_match.csv` |
+| `s07_oews.py` | Section 7.8, Figure 12 | `oews2025_estimator_errors.csv`, `oews_descriptors.csv` |
+| `s08_reference_descriptors.py` | Table 2, Figure 5, Sections 5-6 | `reference_descriptors.csv`; checks of the closed forms |
+| `s09_revision_analyses.py` | Sections 7.4 (exact quantiles), 7.6, 7.7, 7.8; Tables 6, 7, A6; Figure 8b | `revision_exact_quantiles.csv`, `revision_irs_{benchmarks,top_shares,threshold,alpha,noAGI,local_index}.csv`, `revision_lifetable_middle80.csv`, `revision_oews_tails.csv` |
+| `s10_montecarlo.py` | Section 7.4, Table 5 | `revision_montecarlo.csv` (every replicate), `revision_montecarlo_summary.csv` (bias, RMSE, failures) |
+| `s11_montecarlo_bracketwise.py` | Section 7.4, Table 5 (bracket-wise row) | `revision_montecarlo_bracketwise*.csv` (same samples as s10) |
+| `s12_amphora_uncertainty.py` | Section 8.1, Appendix E.1 | `revision_amphora_measurement_error.csv` (tracing-error propagation), `revision_curve_bic.csv` (penalized curve comparison) |
 
 `scripts/common.py` holds the interpolation rules (midpoint, Heronian/frustum,
 logarithmic, geometric, harmonic, Pareto) and the data loaders; `scripts/descriptors.py`
-holds the MAD skewness and kurtosis (G, K) and the L-moment ratios (Gini, τ3, τ4).
+holds the MAD skewness and kurtosis and the L-moment ratios (Gini, τ3, τ4); in the revised
+paper the MAD skewness is written S (it was G) and the MAD about the median D (it was H).
+`scripts/revision_tools.py` holds the Stolarsky bracket mean and local Pareto index, the
+bracket-wise and global selection rules, and the benchmarks: monotone cubic (PCHIP)
+interpolation, a thresholds-only generalized-Pareto interpolation, the robust Pareto midpoint
+estimator of von Hippel et al. (2016), and lognormal, Singh-Maddala, Dagum and GB2 fits by
+minimum quantile distance (Spasova 2024). Appendix I of the paper documents the settings.
 
 The figures of the paper are in `figures/` as published, except those that contain
-museum photographs of vases (Figures 1, 2, 3, 6, 7, 12, 18, 19, 20, 21, 23 and A3), which are
-left out for copyright reasons; the numerical panels of Figures 18-21 are reproduced by
-`s05`–`s07`. The files in `figures/` and their numbers in the paper:
+museum photographs of vases (Figures 1, 4, 10, 11, 12, A3, A5 bottom row, A6, A7, A9 right,
+A12 and A15), which are left out for copyright reasons; the numerical panels of Figures 10-12
+are reproduced by `s05`–`s07`. The files in `figures/` and their numbers in the revised paper:
 
 | File | Figure |
 |---|---|
-| `fig_pareto_scaling.png` | 1, top row (a, b) |
-| `fig_vase_statistics.png` | 4 |
-| `fig_example7.png` | 5 |
-| `fig_mad_lmoments.png` | 8 |
-| `fig_zipf.png` | 9 |
-| `fig_exponential_vessel.png` | 10 |
-| `fig_hazard_ladder.png` | 11 |
-| `fig_selfsimilar_pareto.png` | 14 |
-| `fig_estimators.png` | 15 |
-| `fig_estimators7.png` | 17 |
-| `fig1_spiral_pareto.png` | 22 |
-| `fig4_centroids_volumes.png` | 23, left |
-| `fig5_discrete_scale.png` | 24 |
-| `fig7_profile_fits.png` | 25 |
-| `fig6_size_shape.png` | 26 |
+| `fig_vase_statistics.png` | 2 |
+| `fig_example7.png` | 3 |
+| `fig_mad_lmoments.png` | 5 |
+| `fig_exponential_vessel.png` | 6 |
+| `fig_hazard_ladder.png` | 7 |
+| `fig_stolarsky.png` | 8 |
+| `fig_estimators7.png` | 9 |
+| `fig7_profile_fits.png` | 13 |
 | `fig2_classification.png` | A1 |
-| `fig3_sector_measures.png` | A2 |
-| `figA1_gallery.png` | A4 |
+| `fig_zipf.png` | A2 |
+| `fig_selfsimilar_pareto.png` | A4 |
+| `fig_pareto_scaling.png` | A5, top row (a, b) |
+| `fig1_spiral_pareto.png` | A8 |
+| `fig4_centroids_volumes.png` | A9, left |
+| `fig5_discrete_scale.png` | A10 |
+| `fig3_sector_measures.png` | A11 |
+| `figA1_gallery.png` | A13 |
+| `fig6_size_shape.png` | A14 |
 
 ## Data
 
