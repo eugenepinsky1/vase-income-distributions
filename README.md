@@ -38,18 +38,19 @@ Section, table and figure numbers refer to the revised paper.
 | Script | Paper | Output in `results/` |
 |---|---|---|
 | `s01_digitize_profiles.py` | Section 8.1, Appendix E.1 (data) | `data/derived/amphora_profiles.csv` — body profiles of the 25 amphorae, units of the body width W |
-| `s02_amphora_statistics.py` | Table 1, Table A5, Sections 3 and 8.2 | `amphora7_table1.csv`, `vase_income_stats.csv` (Gini, Pietra, quartiles, top-20% share of each amphora) |
-| `s03_spiral_fits.py` | Section 8.1, Figure 21, Table A4, Figure A13 | `spiral_fit_full_profile.csv`, `curve_comparison.csv` (spiral vs ellipse vs cubic; body volumes) |
+| `s02_amphora_statistics.py` | Table 1, Table A6, Sections 3 and 8.2 | `amphora7_table1.csv`, `vase_income_stats.csv` (Gini, Pietra, quartiles, top-20% share of each amphora) |
+| `s03_spiral_fits.py` | Section 8.1, Figure 21, Table A5, Figure A15 | `spiral_fit_full_profile.csv`, `curve_comparison.csv` (spiral vs ellipse vs cubic; body volumes) |
 | `s04_estimators.py` | Section 7.5, Figure 17 | `estimator_eval_laws.csv`, `estimator_eval_amphorae.csv`, `estimator_averages_*.csv` |
 | `s05_irs.py` | Section 7.6, Figure 18, Table 8 | `irs_*.csv` (brackets, errors by year and grid, bracket means, body/cap decomposition, descriptors) |
-| `s06_lifetables.py` | Section 7.7, Figure 19, Figure A15 | `lifetable_estimator_errors.csv`, `lifetable_descriptors.csv`, `amphora_lifetable_match.csv` |
+| `s06_lifetables.py` | Section 7.7, Figure 19, Figure A17 | `lifetable_estimator_errors.csv`, `lifetable_descriptors.csv`, `amphora_lifetable_match.csv` |
 | `s07_oews.py` | Section 7.8, Figure 20 | `oews2025_estimator_errors.csv`, `oews_descriptors.csv` |
 | `s08_reference_descriptors.py` | Table 2, Figure 11, Sections 5-6 | `reference_descriptors.csv`; checks of the closed forms |
-| `s09_revision_analyses.py` | Sections 7.4 (exact quantiles), 7.6, 7.7, 7.8; Tables 6, 7, A6; Figure 16b | `revision_exact_quantiles.csv`, `revision_irs_{benchmarks,top_shares,threshold,alpha,noAGI,local_index}.csv`, `revision_lifetable_middle80.csv`, `revision_oews_tails.csv` |
+| `s09_revision_analyses.py` | Sections 7.4 (exact quantiles), 7.6, 7.7, 7.8; Tables 6, 7, A7; Figure 16b | `revision_exact_quantiles.csv`, `revision_irs_{benchmarks,top_shares,threshold,alpha,noAGI,local_index}.csv`, `revision_lifetable_middle80.csv`, `revision_oews_tails.csv` |
 | `s10_montecarlo.py` | Section 7.4, Table 5 | `revision_montecarlo.csv` (every replicate), `revision_montecarlo_summary.csv` (bias, RMSE, failures) |
 | `s11_montecarlo_bracketwise.py` | Section 7.4, Table 5 (bracket-wise row) | `revision_montecarlo_bracketwise*.csv` (same samples as s10) |
 | `s12_amphora_uncertainty.py` | Section 8.1, Appendix E.1 | `revision_amphora_measurement_error.csv` (tracing-error propagation), `revision_curve_bic.csv` (penalized curve comparison) |
 | `s13_toy_examples.py` | Examples 1-3 and 7-12, Figures 2-4, 8-10, 14 and 15 | `toy_societies.csv` (the three societies of ten: Gini, center of mass, Pietra, MAD descriptors, L-moments), `toy_jumps.csv` (L-moments and MAD from the jumps of the quantile function), `toy_grouped.csv` (the societies as grouped data), `toy_tables.csv` (the two doubling-bracket tables) |
+| `s14_transport.py` | Appendix C (Table A2, Figures A8, A9) | `transport_amphorae.csv` (earth mover's distance in each amphora's own order, order ratio, total variation, Hellinger, Atkinson 1/2), `transport_toys.csv` (distances of the toy societies from the cylinder) |
 
 `scripts/common.py` holds the interpolation rules (midpoint, Heronian/frustum,
 logarithmic, geometric, harmonic, Pareto) and the data loaders; `scripts/descriptors.py`
@@ -62,8 +63,8 @@ estimator of von Hippel et al. (2016), and lognormal, Singh-Maddala, Dagum and G
 minimum quantile distance (Spasova 2024). Appendix I of the paper documents the settings.
 
 The figures of the paper are in `figures/` as published, except those that contain
-museum photographs of vases (Figures 1, 7, 18, 19, 20, A3, A5 bottom row, A6, A7, A9 right,
-A12 and A15), which are left out for copyright reasons; the numerical panels of Figures 18-20
+museum photographs of vases (Figures 1, 7, 18, 19, 20, A3, A5 bottom row, A6, A7, A11 right,
+A14 and A17), which are left out for copyright reasons; the numerical panels of Figures 18-20
 are reproduced by `s05`–`s07`. The files in `figures/` and their numbers in the revised paper:
 
 | File | Figure |
@@ -88,12 +89,14 @@ are reproduced by `s05`–`s07`. The files in `figures/` and their numbers in th
 | `fig_zipf.png` | A2 |
 | `fig_selfsimilar_pareto.png` | A4 |
 | `fig_pareto_scaling.png` | A5, top row (a, b) |
-| `fig1_spiral_pareto.png` | A8 |
-| `fig4_centroids_volumes.png` | A9, left |
-| `fig5_discrete_scale.png` | A10 |
-| `fig3_sector_measures.png` | A11 |
-| `figA1_gallery.png` | A13 |
-| `fig6_size_shape.png` | A14 |
+| `fig1_spiral_pareto.png` | A10 |
+| `fig4_centroids_volumes.png` | A11, left |
+| `fig5_discrete_scale.png` | A12 |
+| `fig3_sector_measures.png` | A13 |
+| `figA1_gallery.png` | A15 |
+| `fig_toy09_transport.png` | A8 |
+| `fig_transport_amphorae.png` | A9 |
+| `fig6_size_shape.png` | A16 |
 
 ## Data
 
@@ -106,7 +109,7 @@ are reproduced by `s05`–`s07`. The files in `figures/` and their numbers in th
 | `data/raw/amphora_tables.csv` | Tables A1, A3–A5 of Shah, Liang & Pinsky (2025): height, proportion H/W, three measured points, spiral parameters, volumes | CC BY 4.0 |
 
 Photographs of the vases are not included; they belong to the Museum of Fine Arts, Boston,
-and the Yale University Art Gallery. Their records are listed in Table A2 of the paper.
+and the Yale University Art Gallery. Their records are listed in Table A3 of the paper.
 
 ## Requirements
 
